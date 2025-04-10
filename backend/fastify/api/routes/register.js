@@ -8,10 +8,6 @@ export default async function registerRoute(fastify, options) {
 			const { username, email, password } = request.body;
 			console.log(`Inside post route: ${username}, ${email}`);
 			const hashedPassword = await argon2.hash(password);
-			if (hashedPassword === undefined) {
-				console.error("Error hashing password:", error);
-				throw new Error("");
-			}
 				
 			const user = await prisma.user.create({
 				data: {
