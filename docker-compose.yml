@@ -116,6 +116,7 @@ services:
     mem_limit: 1g
     networks:
       - app_network
+    restart: always
 
   nginx:
     build:
